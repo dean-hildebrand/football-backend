@@ -1,0 +1,47 @@
+class FootballDataClient
+  class Error < StandardError; end
+  class RateLimitError < Error; end
+  class NotFoundError < Error; end
+
+  BASE_URL = "https://api.football-data.org/v4".freeze
+
+  def initialize(token: ENV["FOOTBALL_DATA_TOKEN"])
+    @token = token
+    raise Error, "Missing FOOTBALL_DATA_TOKEN" if @token.blank?
+  end
+
+  def competition(code)
+    get("/competitions/#{code}")
+  end
+
+  def team(external_id)
+    get("/teams/#{external_id}")
+  end
+
+  def standings(code)
+    get("/standings/#{code}")
+  end
+
+  private
+
+  def get(path)
+    response = connection.get(path)
+
+    case response.status
+    when 200 then response.body
+    when 404 then raise NotFoundError, "Not found: #{path}"
+    when 429 then raise NotFoundError, "Rate limited on #{path}"
+    else
+      raise Error, "football-data #{response.status}: #{repsonse.body}"
+    end
+  end
+
+  def connection
+    @connection ||= Faraday.new(url: BASE_URL) do |f|
+      f.headers["X-Auth-Token"] = @token
+      f.request :retry, max: 2, interval: 1, retry_statuses: [ 429 ], methods: [ :get ]
+      f.response :json, content_type: /\bjson$/
+      f.adapter Faraday.default_adapter
+    end
+  end
+end
