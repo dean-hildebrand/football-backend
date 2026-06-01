@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_31_221758) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_31_230000) do
   create_table "leagues", force: :cascade do |t|
     t.string "code", null: false
     t.string "country"
@@ -44,7 +44,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_31_221758) do
     t.integer "league_id", null: false
     t.date "start_date"
     t.datetime "updated_at", null: false
-    t.integer "year", null: false
+    t.string "year", null: false
     t.index ["league_id", "year"], name: "index_seasons_on_league_id_and_year", unique: true
     t.index ["league_id"], name: "index_seasons_on_league_id"
   end
