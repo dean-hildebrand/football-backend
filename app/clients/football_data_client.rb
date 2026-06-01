@@ -2,6 +2,8 @@ class FootballDataClient
   class Error < StandardError; end
   class RateLimitError < Error; end
   class NotFoundError < Error; end
+  class TimeoutError < Error; end
+  class ConnectionError < Error; end
 
   BASE_URL = "https://api.football-data.org/v4/".freeze
 
@@ -38,6 +40,10 @@ class FootballDataClient
     else
       raise Error, "football-data #{response.status}: #{response.body}"
     end
+  rescue Faraday::TimeoutError => e
+    raise TimeoutError, "Timed out calling #{path}: #{e.message}"
+  rescue Faraday::ConnectionFailed => e
+    raise ConnectionError, "Could not reach football-data for #{path}: #{e.message}"
   end
 
   def connection

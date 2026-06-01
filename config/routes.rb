@@ -1,12 +1,14 @@
 Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
+      get "status", to: "status#show"
+
       resources :leagues, only: [ :index, :show ] do
         resources :teams, only: [ :index ], module: :leagues
         resources :standings, only: [ :index ], module: :leagues
-        end
-        resources :teams, only: [:show] do
-          resources :players, only: [:index], module: :teams
+      end
+      resources :teams, only: [ :show ] do
+        resources :players, only: [ :index ], module: :teams
       end
     end
   end
