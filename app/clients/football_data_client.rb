@@ -15,7 +15,7 @@ class FootballDataClient
   end
 
   def teams(external_id)
-    get("competitions/#{code}/teams")
+    get("competitions/#{external_id}/teams")
   end
 
   def team(external_id)
@@ -23,7 +23,7 @@ class FootballDataClient
   end
 
   def standings(code)
-    get("standings/#{code}")
+    get("competitions/#{code}/standings")
   end
 
   private
