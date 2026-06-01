@@ -1,0 +1,87 @@
+{
+  "filters": {
+    "season": "2025"
+  },
+  "competition": {
+    "id": 2021,
+    "name": "Premier League",
+    "code": "PL"
+  },
+  "season": {
+    "id": 2287,
+    "startDate": "2025-08-15",
+    "endDate": "2026-05-24"
+  },
+  "standings": [
+    {
+      "stage": "REGULAR_SEASON",
+      "type": "HOME",
+      "table": []
+    },
+    {
+      "stage": "REGULAR_SEASON",
+      "type": "AWAY",
+      "table": []
+    },
+    {
+      "stage": "REGULAR_SEASON",
+      "type": "TOTAL",
+      "table": [
+        {
+          "position": 1,
+          "team": {
+            "id": 65,
+            "name": "Manchester City FC",
+            "shortName": "Man City",
+            "tla": "MCI",
+            "crest": "https://crests.football-data.org/65.png"
+          },
+          "playedGames": 12,
+          "won": 9,
+          "draw": 2,
+          "lost": 1,
+          "points": 29,
+          "goalsFor": 28,
+          "goalsAgainst": 9,
+          "goalDifference": 19
+        },
+        {
+          "position": 2,
+          "team": {
+            "id": 57,
+            "name": "Arsenal FC",
+            "shortName": "Arsenal",
+            "tla": "ARS",
+            "crest": "https://crests.football-data.org/57.png"
+          },
+          "playedGames": 12,
+          "won": 8,
+          "draw": 3,
+          "lost": 1,
+          "points": 27,
+          "goalsFor": 24,
+          "goalsAgainst": 10,
+          "goalDifference": 14
+        },
+        {
+          "position": 3,
+          "team": {
+            "id": 61,
+            "name": "Chelsea FC",
+            "shortName": "Chelsea",
+            "tla": "CHE",
+            "crest": "https://crests.football-data.org/61.png"
+          },
+          "playedGames": 12,
+          "won": 7,
+          "draw": 2,
+          "lost": 3,
+          "points": 23,
+          "goalsFor": 22,
+          "goalsAgainst": 13,
+          "goalDifference": 9
+        }
+      ]
+    }
+  ]
+}

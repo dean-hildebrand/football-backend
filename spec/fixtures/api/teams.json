@@ -1,0 +1,40 @@
+{
+  "count": 3,
+  "filters": {
+    "season": "2025"
+  },
+  "competition": {
+    "id": 2021,
+    "name": "Premier League",
+    "code": "PL"
+  },
+  "teams": [
+    {
+      "id": 57,
+      "name": "Arsenal FC",
+      "shortName": "Arsenal",
+      "tla": "ARS",
+      "crest": "https://crests.football-data.org/57.png",
+      "venue": "Emirates Stadium",
+      "founded": 1886
+    },
+    {
+      "id": 61,
+      "name": "Chelsea FC",
+      "shortName": "Chelsea",
+      "tla": "CHE",
+      "crest": "https://crests.football-data.org/61.png",
+      "venue": "Stamford Bridge",
+      "founded": 1905
+    },
+    {
+      "id": 65,
+      "name": "Manchester City FC",
+      "shortName": "Man City",
+      "tla": "MCI",
+      "crest": "https://crests.football-data.org/65.png",
+      "venue": "Etihad Stadium",
+      "founded": 1880
+    }
+  ]
+}

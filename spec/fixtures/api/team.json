@@ -1,0 +1,32 @@
+{
+  "id": 57,
+  "name": "Arsenal FC",
+  "shortName": "Arsenal",
+  "tla": "ARS",
+  "crest": "https://crests.football-data.org/57.png",
+  "venue": "Emirates Stadium",
+  "founded": 1886,
+  "squad": [
+    {
+      "id": 3661,
+      "name": "David Raya",
+      "position": "Goalkeeper",
+      "dateOfBirth": "1995-09-15",
+      "nationality": "Spain"
+    },
+    {
+      "id": 3262,
+      "name": "Bukayo Saka",
+      "position": "Offence",
+      "dateOfBirth": "2001-09-05",
+      "nationality": "England"
+    },
+    {
+      "id": 7800,
+      "name": "Declan Rice",
+      "position": "Midfield",
+      "dateOfBirth": "1999-01-14",
+      "nationality": "England"
+    }
+  ]
+}

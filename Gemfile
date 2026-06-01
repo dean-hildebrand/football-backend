@@ -54,3 +54,9 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
   gem "pry"
 end
+
+group :test do
+  gem "rspec-rails"
+  gem "webmock"
+  gem "factory_bot_rails"
+end

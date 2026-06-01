@@ -34,7 +34,7 @@ class FootballDataClient
     case response.status
     when 200 then response.body
     when 404 then raise NotFoundError, "Not found: #{path}"
-    when 429 then raise NotFoundError, "Rate limited on #{path}"
+    when 429 then raise RateLimitError, "Rate limited on #{path}"
     else
       raise Error, "football-data #{response.status}: #{response.body}"
     end
