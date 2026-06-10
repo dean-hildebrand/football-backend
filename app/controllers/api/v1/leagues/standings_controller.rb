@@ -6,7 +6,10 @@ module Api
           league  = League.find(params[:league_id])
           season  = league.current_season
           standings = season ? season.standings.ordered.includes(:team) : []
-          render json: { data: StandingSerializer.collection(standings) }
+          render json: {
+            data: StandingSerializer.collection(standings),
+            meta: { season: season&.year }
+          }
         end
       end
     end
